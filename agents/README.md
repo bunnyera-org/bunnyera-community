@@ -1,56 +1,38 @@
-\# AI Agents
-
-
+# AI Agents
 
 This folder stores BunnyEra Community planning notes for AI agent sharing.
 
-
-
-\## Purpose
-
-
+## Purpose
 
 The AI Agents area is planned as a community space where users and developers can share BunnyEra-compatible AI agent definitions, roles, capabilities, and usage examples.
 
-
-
-\## What Can Be Shared
-
-
+## What Can Be Shared
 
 Examples:
 
+- AI CEO agent
 
+- Product selection agent
 
-\- AI CEO agent
+- Listing agent
 
-\- Product selection agent
+- Marketing agent
 
-\- Listing agent
+- Customer service agent
 
-\- Marketing agent
+- Finance agent
 
-\- Customer service agent
+- Security review agent
 
-\- Finance agent
+- Repository scanner agent
 
-\- Security review agent
+- Browser automation agent
 
-\- Repository scanner agent
+- Workflow runner agent
 
-\- Browser automation agent
-
-\- Workflow runner agent
-
-
-
-\## Recommended Agent Format
-
-
+## Recommended Agent Format
 
 Each agent should include:
-
-
 
 ```txt
 
@@ -74,11 +56,7 @@ Related Workflow:
 
 Safety Rules
 
-
-
 Do not share:
-
-
 
 API keys
 
@@ -104,7 +82,4 @@ bunnyera-internal-workflows
 
 Rule
 
-
-
 Agents shared in the community should be useful, safe, and easy to understand.
-

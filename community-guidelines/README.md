@@ -1,162 +1,118 @@
-\# Community Guidelines
-
-
+# Community Guidelines
 
 This folder stores BunnyEra Community rules, moderation principles, and participation guidelines.
 
-
-
-\## Purpose
-
-
+## Purpose
 
 Community Guidelines help keep BunnyEra Community safe, useful, respectful, and productive.
 
-
-
-\## Core Principles
-
-
+## Core Principles
 
 BunnyEra Community should be:
 
+- Helpful
 
+- Respectful
 
-\- Helpful
+- Practical
 
-\- Respectful
+- Safe
 
-\- Practical
+- Public-friendly
 
-\- Safe
+- Developer-friendly
 
-\- Public-friendly
+- AI-assisted but human-reviewed
 
-\- Developer-friendly
-
-\- AI-assisted but human-reviewed
-
-
-
-\## Allowed Topics
-
-
+## Allowed Topics
 
 Community members can discuss:
 
+- BunnyEra products
 
+- AI agents
 
-\- BunnyEra products
+- Workflows
 
-\- AI agents
+- Prompts
 
-\- Workflows
+- Plugins
 
-\- Prompts
+- Themes
 
-\- Plugins
+- Development questions
 
-\- Themes
+- Product feedback
 
-\- Development questions
+- Ecommerce operations
 
-\- Product feedback
+- Automation ideas
 
-\- Ecommerce operations
+- Public tutorials
 
-\- Automation ideas
-
-\- Public tutorials
-
-
-
-\## Not Allowed
-
-
+## Not Allowed
 
 Do not post:
 
+- API keys
 
+- Passwords
 
-\- API keys
+- Private tokens
 
-\- Passwords
+- 2FA secrets
 
-\- Private tokens
+- Customer private data
 
-\- 2FA secrets
+- Payment information
 
-\- Customer private data
+- Identity documents
 
-\- Payment information
+- Unauthorized copyrighted assets
 
-\- Identity documents
+- Malware or harmful code
 
-\- Unauthorized copyrighted assets
+- Harassment or abusive content
 
-\- Malware or harmful code
+- Spam
 
-\- Harassment or abusive content
-
-\- Spam
-
-
-
-\## Sharing Rules
-
-
+## Sharing Rules
 
 When sharing agents, workflows, prompts, plugins, or themes:
 
+- Explain the purpose clearly.
 
+- Include usage instructions.
 
-\- Explain the purpose clearly.
+- Mention risks or limitations.
 
-\- Include usage instructions.
+- Do not include secrets.
 
-\- Mention risks or limitations.
+- Do not include private business data.
 
-\- Do not include secrets.
+- Keep content reviewable.
 
-\- Do not include private business data.
-
-\- Keep content reviewable.
-
-
-
-\## Moderator Rules
-
-
+## Moderator Rules
 
 Moderators should:
 
+- Remove unsafe content.
 
+- Warn users when needed.
 
-\- Remove unsafe content.
+- Protect private information.
 
-\- Warn users when needed.
+- Keep discussions focused.
 
-\- Protect private information.
+- Encourage useful contributions.
 
-\- Keep discussions focused.
+- Escalate serious security issues.
 
-\- Encourage useful contributions.
-
-\- Escalate serious security issues.
-
-
-
-\## Security Issues
-
-
+## Security Issues
 
 Security issues should not be discussed publicly with sensitive details.
 
-
-
 Use the security process defined in:
-
-
 
 ```txt
 
@@ -164,7 +120,4 @@ bunnyera-security
 
 Rule
 
-
-
 Community content should help users build, learn, and collaborate without exposing private or unsafe information.
-

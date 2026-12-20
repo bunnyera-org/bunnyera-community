@@ -1,76 +1,54 @@
-\# Community Marketplace
-
-
+# Community Marketplace
 
 This folder stores BunnyEra Community planning notes for the future community marketplace.
 
-
-
-\## Purpose
-
-
+## Purpose
 
 The Community Marketplace is planned as a space where users and developers can discover and share BunnyEra ecosystem resources.
 
-
-
-\## What Can Be Shared
-
-
+## What Can Be Shared
 
 Examples:
 
+- AI agents
 
+- Automation workflows
 
-\- AI agents
+- Prompt packs
 
-\- Automation workflows
+- Plugins
 
-\- Prompt packs
+- Themes
 
-\- Plugins
+- Templates
 
-\- Themes
+- Public tutorials
 
-\- Templates
+- Integration guides
 
-\- Public tutorials
+- Community tools
 
-\- Integration guides
+## Marketplace Categories
 
-\- Community tools
+- Agents
 
+- Workflows
 
+- Prompts
 
-\## Marketplace Categories
+- Plugins
 
+- Themes
 
+- Templates
 
-\- Agents
+- Tutorials
 
-\- Workflows
+- Developer tools
 
-\- Prompts
-
-\- Plugins
-
-\- Themes
-
-\- Templates
-
-\- Tutorials
-
-\- Developer tools
-
-
-
-\## Recommended Listing Format
-
-
+## Recommended Listing Format
 
 Each marketplace item should include:
-
-
 
 ```txt
 
@@ -98,11 +76,7 @@ Related Repositories:
 
 Safety Rules
 
-
-
 Do not publish marketplace items that include:
-
-
 
 API keys
 
@@ -134,7 +108,4 @@ bunnyera-docs
 
 Rule
 
-
-
 Marketplace resources should be useful, safe, reviewable, and clearly documented.
-

@@ -1,54 +1,36 @@
-\# Workflows
-
-
+# Workflows
 
 This folder stores BunnyEra Community planning notes for workflow sharing.
 
-
-
-\## Purpose
-
-
+## Purpose
 
 The Workflows area is planned as a community space where users and developers can share BunnyEra-compatible automation workflows.
 
-
-
-\## What Can Be Shared
-
-
+## What Can Be Shared
 
 Examples:
 
+- Product research workflow
 
+- Listing generation workflow
 
-\- Product research workflow
+- Marketing campaign workflow
 
-\- Listing generation workflow
+- Customer service workflow
 
-\- Marketing campaign workflow
+- Daily report workflow
 
-\- Customer service workflow
+- Repository health check workflow
 
-\- Daily report workflow
+- Browser automation workflow
 
-\- Repository health check workflow
+- Security audit workflow
 
-\- Browser automation workflow
+- AI company workflow
 
-\- Security audit workflow
-
-\- AI company workflow
-
-
-
-\## Recommended Workflow Format
-
-
+## Recommended Workflow Format
 
 Each workflow should include:
-
-
 
 ```txt
 
@@ -88,11 +70,7 @@ Internal operations workflows
 
 Safety Rules
 
-
-
 Do not share workflows that expose:
-
-
 
 API keys
 
@@ -118,7 +96,4 @@ bunnyera-internal-workflows
 
 Rule
 
-
-
 Workflows should be repeatable, safe, and easy to review.
-

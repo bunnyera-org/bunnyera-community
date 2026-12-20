@@ -1,54 +1,36 @@
-\# Prompts
-
-
+# Prompts
 
 This folder stores BunnyEra Community planning notes for prompt sharing.
 
-
-
-\## Purpose
-
-
+## Purpose
 
 The Prompts area is planned as a community space where users and developers can share useful BunnyEra-compatible prompt templates.
 
-
-
-\## What Can Be Shared
-
-
+## What Can Be Shared
 
 Examples:
 
+- Ecommerce product description prompts
 
+- Ad copy prompts
 
-\- Ecommerce product description prompts
+- Social media prompts
 
-\- Ad copy prompts
+- Market research prompts
 
-\- Social media prompts
+- Competitor analysis prompts
 
-\- Market research prompts
+- Customer service reply prompts
 
-\- Competitor analysis prompts
+- Code review prompts
 
-\- Customer service reply prompts
+- Documentation prompts
 
-\- Code review prompts
+- Security review prompts
 
-\- Documentation prompts
-
-\- Security review prompts
-
-
-
-\## Recommended Prompt Format
-
-
+## Recommended Prompt Format
 
 Each prompt should include:
-
-
 
 ```txt
 
@@ -88,11 +70,7 @@ Cross-border business
 
 Safety Rules
 
-
-
 Do not share prompts that include:
-
-
 
 API keys
 
@@ -122,7 +100,4 @@ private-tutorials
 
 Rule
 
-
-
 Prompts should be practical, safe, reusable, and clearly documented.
-

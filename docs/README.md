@@ -1,54 +1,36 @@
-\# Community Docs
-
-
+# Community Docs
 
 This folder stores BunnyEra Community public documentation and onboarding guides.
 
-
-
-\## Purpose
-
-
+## Purpose
 
 Community Docs help users and developers understand how to use, join, and contribute to the BunnyEra ecosystem.
 
-
-
-\## What Can Be Stored Here
-
-
+## What Can Be Stored Here
 
 Examples:
 
+- Community onboarding guide
 
+- Developer getting started guide
 
-\- Community onboarding guide
+- FAQ
 
-\- Developer getting started guide
+- Product introduction
 
-\- FAQ
+- Agent sharing guide
 
-\- Product introduction
+- Workflow sharing guide
 
-\- Agent sharing guide
+- Prompt sharing guide
 
-\- Workflow sharing guide
+- Plugin publishing guide
 
-\- Prompt sharing guide
+- Theme publishing guide
 
-\- Plugin publishing guide
-
-\- Theme publishing guide
-
-
-
-\## Recommended Document Format
-
-
+## Recommended Document Format
 
 Each document should include:
-
-
 
 ```txt
 
@@ -86,11 +68,7 @@ FAQ documents
 
 Safety Rules
 
-
-
 Do not publish:
-
-
 
 Private tutorials
 
@@ -106,25 +84,14 @@ Payment information
 
 2FA secrets
 
-
-
 Private tutorials should be stored in:
-
-
 
 private-tutorials
 
-
-
 Official system documentation should be stored in:
-
-
 
 bunnyera-docs
 
 Rule
 
-
-
 Community documentation should be public-safe, clear, and easy to follow.
-

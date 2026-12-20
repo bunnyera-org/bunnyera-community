@@ -1,276 +1,130 @@
-# \# bunnyera-community
+# bunnyera-community
+
+Official community and collaboration platform for the BunnyEra ecosystem: Discourse site configuration, the `momo` AI assistant plugin, the BunnyEra neon soft-tech theme, and multi-model routing config.
 
-# 
+## Repository Role
 
-# BunnyEra Community is the official AI-driven community and collaboration platform repository for the BunnyEra ecosystem.
+`bunnyera-community` = BunnyEra AI community, collaboration, and ecosystem sharing platform.
 
-# 
+BunnyEra Community is not only a traditional forum. It is planned as an AI-powered community platform where users, developers, and AI agents can share agents, workflows, prompts, plugins, themes, tutorials, product feedback, automation ideas, community support, and ecosystem projects.
 
-# It is designed as a BunnyEra community hub with OpenClaw-style collaboration features, supporting AI agents, workflows, prompts, plugins, themes, tutorials, developer discussions, user feedback, and ecosystem sharing.
+## Core Areas
 
-# 
+| Area | Purpose |
+| --- | --- |
+| Community Discussions | Product updates, questions, support, announcements, user discussions |
+| AI Agent Sharing | Agent definitions, roles, capabilities, usage examples |
+| Workflow Sharing | Automation, ecommerce, internal operations, AI company workflows |
+| Prompt Sharing | Prompt templates for ecommerce, marketing, development, support, operations |
+| Plugin Marketplace | Future BunnyEra plugins, extensions, integrations, add-ons |
+| Theme Sharing | UI themes, dashboard themes, console themes, community visual styles |
+| Tutorials | Public-facing guides, learning materials, community onboarding |
+
+## Project Structure
 
-# \## Repository Role
+```txt
+bunnyera-community/
+├─ agents/                 Agent-sharing documentation
+├─ community-guidelines/   Community rules and moderation principles
+├─ config/                 Runtime config (model pool and routing)
+├─ controllers/            Discourse plugin controllers
+├─ docs/                   Public documentation and onboarding guides
+├─ marketplace/            Community marketplace planning
+├─ models/                 Model assets and notes
+├─ plugins/                Discourse plugin: bunnyera-agent-bot
+├─ prompts/                Prompt template library
+├─ services/               AgentCore client service
+├─ themes/                 Discourse theme: bunnyera-theme
+├─ workflows/              Workflow-sharing documentation
+├─ .gitignore
+├─ LICENSE
+└─ README.md
+```
 
-# 
+## Components
 
-# ```txt
+### AI assistant plugin: `bunnyera-agent-bot`
 
-# bunnyera-community = BunnyEra AI community, collaboration, and ecosystem sharing platform
+Replies to community posts through AgentCore. Flow:
 
-# Platform Vision
+```txt
+post_created event
+  -> BunnyEraAgentBot::BotController.process_post
+  -> AgentCoreClient.query(text)
+  -> reply posted as Discourse system user (momo / BunnyEra AI)
+```
 
-# 
+- Skips posts authored by admins or moderators, and is gated by the site setting `bunnyera_agentbot_enabled`.
+- Model selection and fallback order come from `config/bunnyera-model-pool.yaml`.
+- API keys are read from environment variables named in `key_env`; no credentials are stored in this repository.
 
-# BunnyEra Community is not only a traditional forum.
+### Theme: `bunnyera-theme`
 
-# 
+Dark neon soft-tech Discourse theme.
 
-# It is planned as an AI-powered community platform where users, developers, and AI agents can share:
+| Token | Value |
+| --- | --- |
+| `--be-color-primary` | `#00E5FF` |
+| `--be-color-bg` | `#050814` |
+| `--be-color-surface` | `#0A0F1F` |
+| `--be-color-accent` | `#F7CFEA` |
+| `--be-color-text` | `#FFFFFF` |
+| `--be-radius-lg` | `16px` |
 
-# 
+Includes `common.scss` (design tokens), `desktop.scss` / `mobile.scss` (layout), `home.html` (hero widget with community entry and chat entry), plus `logo-spec.md` and `favicon-spec.md` for asset production.
 
-# AI agents
+### Model pool: `config/bunnyera-model-pool.yaml`
 
-# Workflows
+| Model | Type | Provider | Key env | Tags |
+| --- | --- | --- | --- | --- |
+| `stepfun-step-3_5-flash` | llm | stepfun | `STEPFUN_API_KEY` | chat, general |
+| `cerebras-inference` | llm | cerebras | `CEREBRAS_API_KEY` | long, summary |
+| `free-qwq-32b` | llm | free-qwq | `FREE_QWQ_API_KEY` | code, tech |
+| `flux-1-dev` | image | local (localhost:5000) | - | image, mascot, banner |
 
-# Prompts
+Routing keys: `chat_default`, `tech_answer`, `image_default`.
 
-# Plugins
+## Local Deployment
 
-# Themes
+The site runs on Discourse via Docker. Hostname, developer email and SMTP settings are deployment-time values supplied in the local container configuration (`containers/app.yml`); no credentials or host-specific secrets belong in this repository.
 
-# Tutorials
+```txt
+1. git clone https://github.com/discourse/discourse_docker
+2. cp samples/standalone.yml containers/app.yml   # then edit it
+3. set DISCOURSE_HOSTNAME and DISCOURSE_DEVELOPER_EMAILS
+4. configure SMTP (address, port, user, password) in the same file
+5. ./launcher bootstrap app && ./launcher start app
+```
 
-# Product feedback
+Then install `themes/bunnyera-theme` and `plugins/bunnyera-agent-bot` into the container.
 
-# Automation ideas
+## Scope
 
-# Community support
+Belongs here: community platform planning, AI collaboration design, agent / workflow / prompt / plugin / theme sharing documentation, community rules, public FAQ, developer and user onboarding guides, marketplace planning.
 
-# BunnyEra ecosystem projects
+Does not belong here: API keys, `.env` files, passwords, private tokens, customer private data, payment information, identity documents, private tutorials, original mascot and logo source assets.
 
-# Core Areas
+| Content type | Location |
+| --- | --- |
+| Public brand assets | `bunnyera-resources` |
+| Official documentation | `bunnyera-docs` |
+| Professional templates | private repository (not linked) |
+| Internal tutorials | private repository (not linked) |
+| Public ecosystem code | `bunnyera-ai`, `bunnyera-agents`, `.github`, `ai.github.io` |
 
-# Community Discussions
+## Known Issues
 
-# 
+| # | Issue | Impact |
+| --- | --- | --- |
+| 1 | Plugin layout does not follow Discourse conventions: `plugin.rb` lives at `plugins/bunnyera-agent-bot/plugin.rb` while `require_relative` resolves to `services/` and `controllers/` at the repository root, and `config/settings.yml` defining `bunnyera_agentbot_enabled` is missing | Plugin cannot be bootstrapped as-is |
+| 2 | `AgentCoreClient.query` uses only the first entry of `routing.chat_default`: no fallback chain, timeout, or rescue; `BotController` does not guard exceptions inside the `post_created` callback | A provider outage can raise inside the post-creation flow |
+| 3 | `themes/bunnyera-theme` referenced an empty `logo.png` and a missing `favicon.png` | Broken theme assets; the dangling references were removed from `settings.yml` |
+| 4 | `models/README.md` is still a generated stub and does not describe the actual model assets | Documentation gap |
 
-# For product updates, questions, support, announcements, and user discussions.
+## Status
 
-# 
+Initial BunnyEra AI community platform structure is being organized.
 
-# AI Agent Sharing
+## License
 
-# 
-
-# For sharing BunnyEra AI agent definitions, roles, capabilities, and usage examples.
-
-# 
-
-# Workflow Sharing
-
-# 
-
-# For sharing automation workflows, ecommerce workflows, internal operation workflows, and AI company workflows.
-
-# 
-
-# Prompt Sharing
-
-# 
-
-# For sharing prompt templates for ecommerce, marketing, development, support, and business operations.
-
-# 
-
-# Plugin Marketplace
-
-# 
-
-# For future BunnyEra plugins, extensions, integrations, and add-ons.
-
-# 
-
-# Theme Sharing
-
-# 
-
-# For BunnyEra UI themes, dashboard themes, console themes, and community visual styles.
-
-# 
-
-# Tutorials
-
-# 
-
-# For public-facing guides, learning materials, and community onboarding.
-
-# 
-
-# What Belongs Here
-
-# Community platform planning
-
-# OpenClaw-style AI collaboration design
-
-# Agent sharing documentation
-
-# Workflow sharing documentation
-
-# Prompt library planning
-
-# Plugin and theme sharing notes
-
-# Community rules
-
-# Public FAQ
-
-# Developer community guides
-
-# User onboarding guides
-
-# Community marketplace planning
-
-# What Does Not Belong Here
-
-# 
-
-# Do not store:
-
-# 
-
-# API keys
-
-# .env files
-
-# Passwords
-
-# Private tokens
-
-# Customer private data
-
-# Payment information
-
-# Identity documents
-
-# Private tutorials
-
-# Momo original image assets
-
-# Logo original source assets
-
-# 
-
-# Public brand assets should be stored in:
-
-# 
-
-# bunnyera-resources
-
-# 
-
-# Official documentation should be stored in:
-
-# 
-
-# bunnyera-docs
-
-# 
-
-# Private tutorials should be stored in:
-
-# 
-
-# private-tutorials
-
-# 
-
-# Professional templates should be stored in:
-
-# 
-
-# bunnyera-pro-resources
-
-# Project Structure
-
-# bunnyera-community/
-
-# ├─ agents/
-
-# ├─ community-guidelines/
-
-# ├─ config/
-
-# ├─ controllers/
-
-# ├─ docs/
-
-# ├─ marketplace/
-
-# ├─ models/
-
-# ├─ plugins/
-
-# ├─ prompts/
-
-# ├─ services/
-
-# ├─ themes/
-
-# ├─ workflows/
-
-# ├─ .gitignore
-
-# ├─ License
-
-# └─ README.md
-
-# Planned Features
-
-# AI community discussion board
-
-# Agent sharing center
-
-# Workflow sharing center
-
-# Prompt library
-
-# Plugin marketplace
-
-# Theme marketplace
-
-# Public tutorials
-
-# Developer documentation
-
-# User feedback system
-
-# Community moderation rules
-
-# BunnyEra ecosystem directory
-
-# Related Repositories
-
-# bunnyera-ai
-
-# bunnyera-claw
-
-# bunnyera-console
-
-# bunnyera-docs
-
-# bunnyera-resources
-
-# bunnyera-ide
-
-# private-tutorials
-
-# bunnyera-pro-resources
-
-# Status
-
-# 
-
-# Initial BunnyEra AI community platform structure is being organized.
-
+MIT, see [LICENSE](LICENSE).
